@@ -1,0 +1,95 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Chapter.WebApi</name>
+    </assembly>
+    <members>
+        <member name="T:Chapter.WebApi.Controllers.LivrosController">
+            <summary>Gerenciamento de livros do aplicativo Chapter.</summary>
+        </member>
+        <member name="M:Chapter.WebApi.Controllers.LivrosController.Listar">
+            <summary>Lista todos os livros.</summary>
+            <response code="200">Lista de livros (pode ser vazia).</response>
+        </member>
+        <member name="M:Chapter.WebApi.Controllers.LivrosController.BuscarPorId(System.Int32)">
+            <summary>Busca um livro pelo identificador.</summary>
+            <param name="id">Id do livro.</param>
+            <response code="200">Livro encontrado.</response>
+            <response code="404">Livro inexistente.</response>
+        </member>
+        <member name="M:Chapter.WebApi.Controllers.LivrosController.Cadastrar(Chapter.WebApi.Models.Livro)">
+            <summary>Cadastra um novo livro. Requer autenticação.</summary>
+            <response code="201">Livro criado; o cabeçalho Location aponta para o novo recurso.</response>
+            <response code="400">Dados inválidos.</response>
+            <response code="401">Token ausente ou inválido.</response>
+        </member>
+        <member name="M:Chapter.WebApi.Controllers.LivrosController.Atualizar(System.Int32,Chapter.WebApi.Models.Livro)">
+            <summary>Atualiza um livro existente. Requer autenticação.</summary>
+            <param name="id">Id do livro a atualizar.</param>
+            <response code="204">Atualizado com sucesso.</response>
+            <response code="400">Dados inválidos.</response>
+            <response code="401">Token ausente ou inválido.</response>
+            <response code="404">Livro inexistente.</response>
+        </member>
+        <member name="M:Chapter.WebApi.Controllers.LivrosController.Deletar(System.Int32)">
+            <summary>Exclui um livro. Requer autenticação e perfil Administrador.</summary>
+            <param name="id">Id do livro a excluir.</param>
+            <response code="204">Excluído com sucesso.</response>
+            <response code="401">Token ausente ou inválido.</response>
+            <response code="403">Usuário autenticado sem perfil Administrador.</response>
+            <response code="404">Livro inexistente.</response>
+        </member>
+        <member name="T:Chapter.WebApi.Controllers.LoginController">
+            <summary>Autenticação de usuários.</summary>
+        </member>
+        <member name="M:Chapter.WebApi.Controllers.LoginController.Login(Chapter.WebApi.DTOs.LoginDto)">
+            <summary>Autentica o usuário e retorna um token JWT.</summary>
+            <response code="200">Autenticado; retorna o token.</response>
+            <response code="400">Dados inválidos.</response>
+            <response code="401">E-mail ou senha incorretos.</response>
+        </member>
+        <member name="T:Chapter.WebApi.Controllers.UsuariosController">
+            <summary>Cadastro de usuários.</summary>
+        </member>
+        <member name="M:Chapter.WebApi.Controllers.UsuariosController.Cadastrar(Chapter.WebApi.DTOs.UsuarioCadastroDto)">
+            <summary>Cadastra um novo usuário com perfil Comum.</summary>
+            <remarks>O perfil Administrador só pode ser atribuído diretamente no banco.</remarks>
+            <response code="201">Usuário criado.</response>
+            <response code="400">Dados inválidos.</response>
+            <response code="409">E-mail já cadastrado.</response>
+        </member>
+        <member name="T:Chapter.WebApi.Exceptions.NaoEncontradoException">
+            <summary>Recurso solicitado não existe (HTTP 404).</summary>
+        </member>
+        <member name="T:Chapter.WebApi.Exceptions.RegraNegocioException">
+            <summary>Violação de regra de negócio (HTTP 400 ou 409).</summary>
+        </member>
+        <member name="T:Chapter.WebApi.Middlewares.ExceptionMiddleware">
+            <summary>
+            Captura exceções lançadas em qualquer camada e devolve JSON padronizado
+            com o status HTTP adequado.
+            </summary>
+        </member>
+        <member name="T:Chapter.WebApi.Models.Livro">
+            <summary>Livro cadastrado no aplicativo Chapter.</summary>
+        </member>
+        <member name="P:Chapter.WebApi.Models.Usuario.Senha">
+            <summary>Hash PBKDF2 (salt + hash em Base64). Nunca a senha em texto puro.</summary>
+        </member>
+        <member name="P:Chapter.WebApi.Models.Usuario.Tipo">
+            <summary>Perfil de acesso: "Administrador" ou "Comum".</summary>
+        </member>
+        <member name="T:Chapter.WebApi.Repositories.LivroRepository">
+            <summary>Camada de acesso a dados dos livros (somente persistência).</summary>
+        </member>
+        <member name="T:Chapter.WebApi.Services.LivroService">
+            <summary>Regras de negócio dos livros. Lança exceções tratadas pelo ExceptionMiddleware.</summary>
+        </member>
+        <member name="T:Chapter.WebApi.Services.SenhaHasher">
+            <summary>
+            Proteção de senhas com PBKDF2 (HMAC-SHA256, 100.000 iterações) e salt aleatório.
+            Formato armazenado: Base64(salt[16] + hash[32]) = 64 caracteres (cabe em VARCHAR(120)).
+            </summary>
+        </member>
+    </members>
+</doc>
