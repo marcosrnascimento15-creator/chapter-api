@@ -68,17 +68,26 @@ Os erros tratados pelo middleware retornam `{ "status": 404, "mensagem": "..." }
 
 A pasta `prints` foi criada neste repositório para reunir as **evidências dos testes** feitos pelo Swagger, mostrando o código de status de cada resposta. As imagens comprovam o funcionamento dos requisitos da atividade.
 
+## Pasta `prints`
+
+A pasta `prints` foi criada neste repositório para reunir as **evidências dos testes** feitos pelo Swagger, mostrando o código de status de cada resposta.
+
 | Imagem | O que comprova |
 |---|---|
-| `01-swagger.png` | Documentação dos endpoints no Swagger |
-| `02-login-200.png` | Autenticação com retorno do token JWT |
-| `03-get-livros-200.png` | Consulta da lista de livros (GET) |
-| `04-post-livros-201.png` | Cadastro de livro (POST) |
-| `05-put-livros-204.png` | Atualização de livro (PUT) |
-| `06-delete-livros-204.png` | Exclusão de livro por administrador (DELETE) |
-| `07-get-livros-404.png` | Tratamento de erro para livro inexistente |
-| `08-sem-token-401.png` | Acesso negado sem autenticação |
-| `09-usuario-comum-403.png` | Acesso negado a usuário sem perfil Administrador |
+| `http-200.png` | Consulta de livros (GET) com retorno 200 |
+| `post-livros-201.png` | Cadastro de livro (POST) com retorno 201 |
+| `http-403.png` | Acesso negado a usuário sem perfil Administrador (403) |
+| `http-404.png` | Tratamento de erro para livro inexistente (404) |
+
+### Visualização
+
+![GET 200](prints/http-200.png)
+
+![POST 201](prints/post-livros-201.png)
+
+![403 - sem permissão](prints/http-403.png)
+
+![404 - livro não encontrado](prints/http-404.png)
 
 ### Visualização
 
